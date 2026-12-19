@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Happy Birthday</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="hearts" aria-hidden="true"></div>
+
+  <div id="gate" class="gate">
+    <div id="gate-open" class="gate-card">
+      <div class="gate-icon" aria-hidden="true">💌</div>
+      <p class="eyebrow">A little surprise</p>
+      <h1 class="gate-title">Do you want to open it?</h1>
+      <button type="button" class="btn" id="open-yes">Open</button>
+    </div>
+    <div id="gate-love" class="gate-card" hidden>
+      <div class="gate-icon" aria-hidden="true">💗</div>
+      <h1 class="gate-title">Do you love me?</h1>
+      <p class="gate-tease" id="love-tease" aria-live="polite"></p>
+      <div class="love-actions">
+        <button type="button" class="btn" id="love-yes">Yes</button>
+        <button type="button" class="btn ghost no-btn" id="love-no">No</button>
+      </div>
+    </div>
+    <div id="gate-wait" class="gate-card" hidden>
+      <div class="gate-icon" aria-hidden="true">🔒</div>
+      <p class="eyebrow">Good things take time</p>
+      <h1 class="gate-title">Your surprise is locked</h1>
+      <p class="gate-tease">It opens on <strong id="wait-date"></strong></p>
+      <div class="countdown" role="timer" aria-live="off">
+        <div class="cd-unit"><span id="cd-days">0</span><small>days</small></div>
+        <div class="cd-unit"><span id="cd-hours">00</span><small>hours</small></div>
+        <div class="cd-unit"><span id="cd-minutes">00</span><small>min</small></div>
+        <div class="cd-unit"><span id="cd-seconds">00</span><small>sec</small></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="site" hidden>
+  <header class="hero" id="top">
+    <p class="eyebrow" id="subtitle"></p>
+    <h1><span id="headline"></span><br /><span class="name" id="name"></span></h1>
+    <div class="cake" aria-hidden="true">🎂</div>
+    <div class="hero-actions">
+      <button class="btn" id="celebrate">Celebrate 🎉</button>
+      <a class="btn ghost" href="#letter">Read my letter</a>
+      <a class="btn ghost" href="#games">Play games</a>
+    </div>
+    <a class="scroll-hint" href="#letter" aria-label="Scroll down">↓</a>
+  </header>
+
+  <main>
+    <section id="letter" class="card reveal">
+      <h2>A letter for you</h2>
+      <div id="letter-body"></div>
+      <p class="signature">With all my love,<br /><span id="from"></span></p>
+    </section>
+
+    <section id="reasons-section" class="reveal">
+      <h2>Reasons I love you</h2>
+      <div class="reasons" id="reasons"></div>
+      <p class="hint">Tap a card to flip it</p>
+    </section>
+
+    <section id="timeline-section" class="reveal">
+      <h2>Our story</h2>
+      <ol class="timeline" id="timeline"></ol>
+    </section>
+
+    <section id="photos-section" class="reveal">
+      <h2>Our moments</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+
+    <section id="games" class="reveal">
+      <h2>Play a little</h2>
+      <div class="game-tabs" role="tablist" aria-label="Games">
+        <button type="button" role="tab" id="tab-quiz" data-game="quiz" aria-selected="true" aria-controls="game-quiz" class="active">Quiz</button>
+        <button type="button" role="tab" id="tab-memory" data-game="memory" aria-selected="false" aria-controls="game-memory">Memory</button>
+        <button type="button" role="tab" id="tab-balloons" data-game="balloons" aria-selected="false" aria-controls="game-balloons">Balloons</button>
+      </div>
+
+      <div id="game-quiz" class="game-panel" role="tabpanel" aria-labelledby="tab-quiz">
+        <p class="game-intro">How well do you know us?</p>
+        <div id="quiz-box"></div>
+      </div>
+
+      <div id="game-memory" class="game-panel" role="tabpanel" aria-labelledby="tab-memory" hidden>
+        <p class="game-intro">Flip the cards and find every pair.</p>
+        <p class="game-stat" id="memory-stat" aria-live="polite"></p>
+        <div class="memory-grid" id="memory-grid"></div>
+        <p class="game-result" id="memory-result"></p>
+        <button type="button" class="btn" id="memory-again" hidden>Play again</button>
+      </div>
+
+      <div id="game-balloons" class="game-panel" role="tabpanel" aria-labelledby="tab-balloons" hidden>
+        <p class="game-intro">Pop as many balloons as you can in 20 seconds.</p>
+        <p class="game-stat" aria-live="polite"><span id="balloon-score">0</span> popped · <span id="balloon-time">20</span>s</p>
+        <div id="balloon-board" class="balloon-board"></div>
+        <p class="game-result" id="balloon-status"></p>
+        <button type="button" class="btn" id="balloon-start">Start</button>
+      </div>
+    </section>
+
+    <section id="gift-section" class="card reveal">
+      <h2 id="gift-title"></h2>
+      <button class="gift" id="gift" aria-expanded="false" aria-controls="gift-message">
+        <span class="gift-box" aria-hidden="true">🎁</span>
+        <span class="gift-label">Tap to open</span>
+      </button>
+      <p class="gift-message" id="gift-message" hidden></p>
+    </section>
+
+    <section class="finale reveal">
+      <p id="final-message"></p>
+      <div class="big-heart" aria-hidden="true">💖</div>
+    </section>
+  </main>
+
+  <footer>Made with love</footer>
+  </div>
+
+  <script src="content.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
