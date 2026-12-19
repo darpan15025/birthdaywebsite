@@ -173,7 +173,7 @@
 
   var unlockAt = new Date(c.unlockAt).getTime();
   var countdownTimer = null;
-  var savedKey = "birthday-said-yes";
+  try { localStorage.removeItem("birthday-said-yes"); } catch (e) {}
 
   function pad2(n) { return n < 10 ? "0" + n : String(n); }
 
@@ -216,20 +216,12 @@
   });
 
   $("love-yes").addEventListener("click", function () {
-    try { localStorage.setItem(savedKey, "1"); } catch (e) {}
     if (Date.now() >= unlockAt) enterSite();
     else {
       burst(120);
       showCountdown();
     }
   });
-
-  var alreadyYes = false;
-  try { alreadyYes = localStorage.getItem(savedKey) === "1"; } catch (e) {}
-  if (alreadyYes) {
-    if (Date.now() >= unlockAt) enterSite();
-    else showCountdown();
-  }
 
   document.querySelectorAll(".game-tabs button").forEach(function (tab) {
     tab.addEventListener("click", function () {
